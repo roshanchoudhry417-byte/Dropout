@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PathFinder - Your Career Journey Starts Here</title>
+    <style>
+        /* ==================== CSS VARIABLES & THEME ==================== */
+        :root {
+            --primary-color: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary-color: #8b5cf6;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f9fafb;
+            --bg-card: #ffffff;
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #1e293b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: #334155;
+        }
+
+        /* ==================== RESET & BASE STYLES ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* ==================== NAVIGATION ==================== */
+        nav {
+            background: var(--bg-card);
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary-color);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .theme-toggle {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        /* ==================== CONTAINER & SECTIONS ==================== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==================== CARDS ==================== */
+        .card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* ==================== BUTTONS ==================== */
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .btn-success {
+            background: var(--success-color);
+            color: white;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+            border-radius: 20px;
+            margin-bottom: 3rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        /* ==================== QUIZ STYLES ==================== */
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .question {
+            margin-bottom: 2rem;
+        }
+
+        .question h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .option {
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            border-color: var(--primary-color);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .option.selected {
+            border-color: var(--primary-color);
+            background: rgba(99, 102, 241, 0.2);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 0.5rem;
+        }
+
+        /* ==================== PROGRESS BAR ==================== */
+        .progress-container {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            height: 30px;
+            margin: 1rem 0;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: 20px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        /* ==================== MODAL ==================== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+        }
+
+        .close-modal:hover {
+            color: var(--danger-color);
+        }
+
+        /* ==================== CHATBOT ==================== */
+        .chat-container {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 1rem;
+            max-width: 800px;
+            margin: 2rem auto;
+            border: 1px solid var(--border-color);
+        }
+
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 1rem;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            border-radius: 8px;
+            max-width: 80%;
+            animation: messageSlide 0.3s ease;
+        }
+
+        @keyframes messageSlide {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .message.user {
+            background: var(--primary-color);
+            color: white;
+            margin-left: auto;
+        }
+
+        .message.bot {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+        }
+
+        .chat-input-container {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* ==================== JOB BOARD ==================== */
+        .job-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .job-card:hover {
+            border-color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .job-title {
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .job-tag {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+        }
+
+        .job-details {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* ==================== MENTOR CARDS ==================== */
+        .mentor-card {
+            background: var(--bg-card);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .mentor-card:hover {
+            border-color: var(--primary-color);
+            transform: scale(1.05);
+        }
+
+        .mentor-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .mentor-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .mentor-skill {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .availability {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: var(--success-color);
+            color: white;
+            border-radius: 12px;
+            font-size: 0.85rem;
+        }
+
+        /* ==================== CAROUSEL ==================== */
+        .carousel {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            background: var(--bg-card);
+            padding: 2rem;
+        }
+
+        .carousel-item {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .carousel-item.active {
+            display: block;
+        }
+
+        .carousel-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .carousel-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* ==================== GOAL TRACKER ==================== */
+        .goal-item {
+            background: var(--bg-card);
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-bottom: 1rem;
+        }
+
+        .goal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .goal-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .goal-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .icon-btn:hover {
+            transform: scale(1.2);
+        }
+
+        /* ==================== FORM ELEMENTS ==================== */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* ==================== LOADING ANIMATION ==================== */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .loader {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary-color);
+            animation: spin 1s linear infinite;
+        }
+
+        /* ==================== NOTIFICATION ==================== */
+        .notification {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: var(--success-color);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow-xl);
+            z-index: 2500;
+            display: none;
+            animation: slideInRight 0.3s ease;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(400px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .notification.active {
+            display: block;
+        }
+
+        /* ==================== ROADMAP ==================== */
+        .roadmap {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .roadmap-item {
+            position: relative;
+            padding-bottom: 2rem;
+            border-left: 2px solid var(--primary-color);
+            padding-left: 2rem;
+        }
+
+        .roadmap-item::before {
+            content: '';
+            position: absolute;
+            left: -8px;
+            top: 0;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--primary-color);
+        }
+
+        .roadmap-item h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* ==================== STATS DASHBOARD ==================== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* ==================== FILTER BUTTONS ==================== */
+        .filter-container {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            background: var(--bg-secondary);
+            border: 2px solid var(--border-color);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary-color);
+        }
+
+        /* ==================== RESPONSIVE DESIGN ==================== */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+        }
+
+        /* ==================== UTILITY CLASSES ==================== */
+        .text-center { text-align: center; }
+        .mt-1 { margin-top: 0.5rem; }
+        .mt-2 { margin-top: 1rem; }
+        .mt-3 { margin-top: 1.5rem; }
+        .mb-1 { margin-bottom: 0.5rem; }
+        .mb-2 { margin-bottom: 1rem; }
+        .mb-3 { margin-bottom: 1.5rem; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body data-theme="light">
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">🚀 PathFinder</div>
+            <ul class="nav-links">
+                <li><a onclick="showSection('dashboard')">Dashboard</a></li>
+                <li><a onclick="showSection('assessment')">Assessment</a></li>
+                <li><a onclick="showSection('careers')">Careers</a></li>
+                <li><a onclick="showSection('jobs')">Jobs</a></li>
+                <li><a onclick="showSection('mentors')">Mentors</a></li>
+                <li><a onclick="showSection('goals')">Goals</a></li>
+                <li><button class="theme-toggle" onclick="toggleTheme()">🌙 Dark Mode</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ==================== LOADING OVERLAY ==================== -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader"></div>
+    </div>
+
+    <!-- ==================== NOTIFICATION ==================== -->
+    <div class="notification" id="notification"></div>
+
+    <div class="container">
+        <!-- ==================== DASHBOARD SECTION ==================== -->
+        <section id="dashboard" class="section active">
+            <div class="hero">
+                <h1>Welcome to Your Journey! 🎯</h1>
+                <p>Every expert was once a beginner. Let's find your path to success.</p>
+                <button class="btn btn-primary" onclick="showSection('assessment')">
+                    Start Your Assessment →
+                </button>
+            </div>
+
+            <!-- Stats Dashboard -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="statCourses">150+</div>
+                    <div class="stat-label">Free Courses</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statJobs">500+</div>
+                    <div class="stat-label">Job Opportunities</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statMentors">50+</div>
+                    <div class="stat-label">Expert Mentors</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="statSuccess">1000+</div>
+                    <div class="stat-label">Success Stories</div>
+                </div>
+            </div>
+
+            <!-- Motivational Quote -->
+            <div class="card">
+                <h2>💡 Daily Motivation</h2>
+                <p id="dailyQuote" style="font-size: 1.2rem; font-style: italic; margin-top: 1rem;"></p>
+                <button class="btn btn-secondary mt-2" onclick="generateQuote()">New Quote</button>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="card-grid">
+                <div class="card">
+                    <h3>🎯 Skill Assessment</h3>
+                    <p>Discover your strengths and ideal career paths through our comprehensive assessment.</p>
+                    <button class="btn btn-primary btn-full mt-2" onclick="showSection('assessment')">Start Now</button>
+                </div>
+                <div class="card">
+                    <h3>💼 Browse Jobs</h3>
+                    <p>Explore entry-level jobs and freelance opportunities tailored to your skills.</p>
+                    <button class="btn btn-primary btn-full mt-2" onclick="showSection('jobs')">View Jobs</button>
+                </div>
+                <div class="card">
+                    <h3>🤝 Find a Mentor</h3>
+                    <p>Connect with experienced professionals who can guide your career journey.</p>
+                    <button class="btn btn-primary btn-full mt-2" onclick="showSection('mentors')">Find Mentor</button>
+                </div>
+            </div>
+
+            <!-- Success Stories Carousel -->
+            <div class="card mt-3">
+                <h2>🌟 Success Stories</h2>
+                <div class="carousel" id="successCarousel">
+                    <div class="carousel-item active">
+                        <h3>Rahul's Journey - Web Developer</h3>
+                        <p>"I dropped out of college in 2nd year. PathFinder helped me learn web development through free courses. Today, I'm earning ₹50,000/month as a freelance developer!"</p>
+                    </div>
+                    <div class="carousel-item">
+                        <h3>Priya's Success - Digital Marketer</h3>
+                        <p>"After leaving school, I felt lost. PathFinder's assessment showed I had creative skills. Now I run my own digital marketing agency with 10 clients!"</p>
+                    </div>
+                    <div class="carousel-item">
+                        <h3>Amit's Achievement - Graphic Designer</h3>
+                        <p>"I thought dropping out was the end. PathFinder mentors guided me into graphic design. Now I work with international clients earning $1000/month!"</p>
+                    </div>
+                    <div class="carousel-item">
+                        <h3>Sneha's Transformation - Content Creator</h3>
+                        <p>"PathFinder helped me discover my passion for content creation. Started a YouTube channel, now have 100K subscribers and brand sponsorships!"</p>
+                    </div>
+                </div>
+                <div class="carousel-controls">
+                    <button class="carousel-btn" onclick="previousCarouselItem()">← Previous</button>
+                    <button class="carousel-btn" onclick="nextCarouselItem()">Next →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ASSESSMENT SECTION ==================== -->
+        <section id="assessment" class="section">
+            <h1>🎯 Skill & Personality Assessment</h1>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                Answer these questions honestly to get personalized career recommendations
+            </p>
+
+            <div class="progress-container">
+                <div class="progress-bar" id="quizProgress" style="width: 0%">0%</div>
+            </div>
+
+            <div class="quiz-container" id="quizContainer">
+                <!-- Quiz questions will be generated by JavaScript -->
+            </div>
+
+            <div class="text-center mt-3">
+                <button class="btn btn-success" id="submitQuiz" onclick="submitQuiz()" style="display: none;">
+                    Submit Assessment
+                </button>
+            </div>
+
+            <!-- Results Modal -->
+            <div class="modal" id="resultsModal">
+                <div class="modal-content">
+                    <span class="close-modal" onclick="closeModal('resultsModal')">&times;</span>
+                    <h2>🎉 Your Assessment Results</h2>
+                    <div id="resultsContent"></div>
+                    <button class="btn btn-primary btn-full mt-3" onclick="closeModal('resultsModal'); showSection('careers');">
+                        View Career Roadmaps →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== CAREERS SECTION ==================== -->
+        <section id="careers" class="section">
+            <h1>🚀 Your Career Roadmap</h1>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                Based on your assessment, here are personalized career paths for you
+            </p>
+
+            <div id="careerPaths">
+                <!-- Career paths will be populated by JavaScript -->
+            </div>
+
+            <!-- AI Career Chatbot -->
+            <div class="card mt-3">
+                <h2>🤖 AI Career Advisor</h2>
+                <p style="color: var(--text-secondary);">Ask me anything about your career path!</p>
+                
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot">
+                            Hello! 👋 I'm your AI career advisor. Ask me questions like:
+                            <br>• What should I learn first for web development?
+                            <br>• Which freelancing platform is best for beginners?
+                            <br>• How can I build a portfolio?
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <input type="text" class="chat-input" id="chatInput" placeholder="Ask your question...">
+                        <button class="btn btn-primary" onclick="sendChatMessage()">Send</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== JOBS SECTION ==================== -->
+        <section id="jobs" class="section">
+            <h1>💼 Jobs & Freelance Opportunities</h1>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                Find entry-level jobs and freelance gigs that match your skills
+            </p>
+
+            <!-- Filters -->
+            <div class="filter-container">
+                <button class="filter-btn active" onclick="filterJobs('all')">All</button>
+                <button class="filter-btn" onclick="filterJobs('tech')">Tech</button>
+                <button class="filter-btn" onclick="filterJobs('design')">Design</button>
+                <button class="filter-btn" onclick="filterJobs('marketing')">Marketing</button>
+                <button class="filter-btn" onclick="filterJobs('content')">Content</button>
+                <button class="filter-btn" onclick="filterJobs('freelance')">Freelance</button>
+            </div>
+
+            <div id="jobsContainer">
+                <!-- Jobs will be populated by JavaScript -->
+            </div>
+        </section>
+
+        <!-- ==================== MENTORS SECTION ==================== -->
+        <section id="mentors" class="section">
+            <h1>🤝 Connect with Mentors</h1>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                Learn from experienced professionals who started where you are
+            </p>
+
+            <div class="card-grid" id="mentorsContainer">
+                <!-- Mentors will be populated by JavaScript -->
+            </div>
+
+            <!-- Mentor Chat Modal -->
+            <div class="modal" id="mentorChatModal">
+                <div class="modal-content">
+                    <span class="close-modal" onclick="closeModal('mentorChatModal')">&times;</span>
+                    <h2 id="mentorChatTitle">Chat with Mentor</h2>
+                    <div class="chat-container">
+                        <div class="chat-messages" id="mentorChatMessages">
+                            <div class="message bot">
+                                Hi! I'm excited to help you on your journey. What would you like to know?
+                            </div>
+                        </div>
+                        <div class="chat-input-container">
+                            <input type="text" class="chat-input" id="mentorChatInput" placeholder="Type your message...">
+                            <button class="btn btn-primary" onclick="sendMentorMessage()">Send</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== GOALS SECTION ==================== -->
+        <section id="goals" class="section">
+            <h1>🎯 Goal Tracker</h1>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">
+                Set goals, track progress, and celebrate achievements
+            </p>
+
+            <!-- Add Goal Form -->
+            <div class="card">
+                <h3>Add New Goal</h3>
+                <div class="form-group">
+                    <label>Goal Title</label>
+                    <input type="text" id="goalTitle" placeholder="e.g., Complete HTML & CSS course">
+                </div>
+                <div class="form-group">
+                    <label>Target Date</label>
+                    <input type="date" id="goalDate">
+                </div>
+                <div class="form-group">
+                    <label>Category</label>
+                    <select id="goalCategory">
+                        <option value="learning">Learning</option>
+                        <option value="project">Project</option>
+                        <option value="job">Job Application</option>
+                        <option value="networking">Networking</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary btn-full" onclick="addGoal()">Add Goal</button>
+            </div>
+
+            <!-- Goals List -->
+            <div class="mt-3">
+                <h3>Your Goals</h3>
+                <div id="goalsContainer">
+                    <!-- Goals will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Overall Progress -->
+            <div class="card mt-3">
+                <h3>Overall Progress</h3>
+                <div class="progress-container">
+                    <div class="progress-bar" id="overallProgress" style="width: 0%">0%</div>
+                </div>
+                <p id="progressText" class="mt-2 text-center"></p>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // ==================== STATE MANAGEMENT ====================
+        let currentSection = 'dashboard';
+        let currentTheme = 'light';
+        let carouselIndex = 0;
+        let quizAnswers = {};
+        let userGoals = [];
+        let currentFilter = 'all';
+
+        // ==================== QUIZ DATA ====================
+        const quizQuestions = [
+            {
+                id: 1,
+                question: "What type of activities do you enjoy most?",
+                options: [
+                    { text: "Building and creating things", value: "tech", points: { tech: 3, design: 1 } },
+                    { text: "Designing and visual arts", value: "design", points: { design: 3, content: 1 } },
+                    { text: "Writing and communication", value: "content", points: { content: 3, marketing: 1 } },
+                    { text: "Analyzing data and solving problems", value: "tech", points: { tech: 2, marketing: 2 } }
+                ]
+            },
+            {
+                id: 2,
+                question: "How do you prefer to work?",
+                options: [
+                    { text: "Independently with clear tasks", value: "tech", points: { tech: 2, design: 2 } },
+                    { text: "In teams with lots of collaboration", value: "marketing", points: { marketing: 3, content: 1 } },
+                    { text: "Flexibly with creative freedom", value: "design", points: { design: 3, content: 2 } },
+                    { text: "With structured processes", value: "tech", points: { tech: 3 } }
+                ]
+            },
+            {
+                id: 3,
+                question: "What's your learning style?",
+                options: [
+                    { text: "Hands-on practice and experimentation", value: "tech", points: { tech: 3, design: 1 } },
+                    { text: "Visual learning with examples", value: "design", points: { design: 3, content: 1 } },
+                    { text: "Reading and research", value: "content", points: { content: 3, marketing: 1 } },
+                    { text: "Watching tutorials and following along", value: "tech", points: { tech: 2, design: 2 } }
+                ]
+            },
+            {
+                id: 4,
+                question: "What motivates you most?",
+                options: [
+                    { text: "Creating something from scratch", value: "tech", points: { tech: 3, design: 2 } },
+                    { text: "Making things look beautiful", value: "design", points: { design: 3 } },
+                    { text: "Helping people understand things", value: "content", points: { content: 3, marketing: 2 } },
+                    { text: "Seeing measurable results", value: "marketing", points: { marketing: 3, tech: 1 } }
+                ]
+            },
+            {
+                id: 5,
+                question: "Which skill are you most interested in developing?",
+                options: [
+                    { text: "Coding and programming", value: "tech", points: { tech: 4 } },
+                    { text: "Graphic design and illustration", value: "design", points: { design: 4 } },
+                    { text: "Content writing and copywriting", value: "content", points: { content: 4 } },
+                    { text: "Social media and digital marketing", value: "marketing", points: { marketing: 4 } }
+                ]
+            },
+            {
+                id: 6,
+                question: "What's your ideal work environment?",
+                options: [
+                    { text: "Remote, work from anywhere", value: "tech", points: { tech: 2, design: 2, content: 2 } },
+                    { text: "Creative studio atmosphere", value: "design", points: { design: 3, content: 1 } },
+                    { text: "Fast-paced startup", value: "marketing", points: { marketing: 3, tech: 1 } },
+                    { text: "Freelance/self-employed", value: "design", points: { design: 2, content: 2, tech: 1 } }
+                ]
+            },
+            {
+                id: 7,
+                question: "How comfortable are you with technology?",
+                options: [
+                    { text: "Very comfortable, I love tech", value: "tech", points: { tech: 3 } },
+                    { text: "Comfortable with design tools", value: "design", points: { design: 3 } },
+                    { text: "Basic user, prefer content creation", value: "content", points: { content: 3 } },
+                    { text: "Learning, open to new tools", value: "marketing", points: { marketing: 2, tech: 1 } }
+                ]
+            },
+            {
+                id: 8,
+                question: "What's your dream project?",
+                options: [
+                    { text: "Build an app or website", value: "tech", points: { tech: 4 } },
+                    { text: "Design a brand identity", value: "design", points: { design: 4 } },
+                    { text: "Write a viral blog or ebook", value: "content", points: { content: 4 } },
+                    { text: "Launch a successful campaign", value: "marketing", points: { marketing: 4 } }
+                ]
+            }
+        ];
+
+        // ==================== CAREER PATHS DATA ====================
+        const careerPaths = {
+            tech: {
+                title: "Web Development",
+                icon: "💻",
+                description: "Build websites and web applications",
+                salary: "₹30,000 - ₹80,000/month",
+                roadmap: [
+                    { title: "Month 1-2: HTML & CSS Basics", description: "Learn structure and styling of web pages" },
+                    { title: "Month 3: JavaScript Fundamentals", description: "Add interactivity to your websites" },
+                    { title: "Month 4: Responsive Design", description: "Make websites work on all devices" },
+                    { title: "Month 5-6: React.js or Vue.js", description: "Learn modern JavaScript frameworks" },
+                    { title: "Month 7: Backend Basics (Node.js)", description: "Understand server-side development" },
+                    { title: "Month 8: Build Portfolio Projects", description: "Create 3-5 impressive projects" }
+                ],
+                resources: [
+                    { name: "FreeCodeCamp", url: "#", type: "Free" },
+                    { name: "The Odin Project", url: "#", type: "Free" },
+                    { name: "JavaScript30", url: "#", type: "Free" },
+                    { name: "Udemy Web Dev Bootcamp", url: "#", type: "Paid" }
+                ]
+            },
+            design: {
+                title: "Graphic Design",
+                icon: "🎨",
+                description: "Create visual content for brands and businesses",
+                salary: "₹25,000 - ₹60,000/month",
+                roadmap: [
+                    { title: "Month 1: Design Principles", description: "Learn color theory, typography, layout" },
+                    { title: "Month 2: Adobe Photoshop", description: "Master photo editing and manipulation" },
+                    { title: "Month 3: Adobe Illustrator", description: "Create vector graphics and logos" },
+                    { title: "Month 4: Canva & Figma", description: "Use modern design tools" },
+                    { title: "Month 5: Brand Identity Design", description: "Learn to create complete brand packages" },
+                    { title: "Month 6: Portfolio Building", description: "Create 10-15 diverse design projects" }
+                ],
+                resources: [
+                    { name: "Canva Design School", url: "#", type: "Free" },
+                    { name: "Adobe Creative Cloud Tutorials", url: "#", type: "Free" },
+                    { name: "Skillshare Graphic Design", url: "#", type: "Paid" },
+                    { name: "Coursera Graphic Design Specialization", url: "#", type: "Paid" }
+                ]
+            },
+            content: {
+                title: "Content Writing",
+                icon: "✍️",
+                description: "Create compelling written content",
+                salary: "₹20,000 - ₹50,000/month",
+                roadmap: [
+                    { title: "Month 1: Writing Fundamentals", description: "Grammar, style, and structure" },
+                    { title: "Month 2: SEO Basics", description: "Learn search engine optimization" },
+                    { title: "Month 3: Content Types", description: "Blogs, articles, social media copy" },
+                    { title: "Month 4: Copywriting", description: "Persuasive writing for marketing" },
+                    { title: "Month 5: Portfolio Development", description: "Write diverse samples" },
+                    { title: "Month 6: Client Acquisition", description: "Find and pitch to clients" }
+                ],
+                resources: [
+                    { name: "Copyblogger", url: "#", type: "Free" },
+                    { name: "HubSpot Content Marketing", url: "#", type: "Free" },
+                    { name: "Udemy Copywriting Course", url: "#", type: "Paid" },
+                    { name: "Masterclass Writing Courses", url: "#", type: "Paid" }
+                ]
+            },
+            marketing: {
+                title: "Digital Marketing",
+                icon: "📱",
+                description: "Promote brands and products online",
+                salary: "₹25,000 - ₹70,000/month",
+                roadmap: [
+                    { title: "Month 1: Marketing Fundamentals", description: "Understand basic concepts" },
+                    { title: "Month 2: Social Media Marketing", description: "Instagram, Facebook, LinkedIn strategies" },
+                    { title: "Month 3: Google Ads & SEO", description: "Paid and organic search" },
+                    { title: "Month 4: Email Marketing", description: "Build and nurture email lists" },
+                    { title: "Month 5: Analytics & Tracking", description: "Google Analytics, data interpretation" },
+                    { title: "Month 6: Campaign Management", description: "Run real marketing campaigns" }
+                ],
+                resources: [
+                    { name: "Google Digital Garage", url: "#", type: "Free" },
+                    { name: "HubSpot Academy", url: "#", type: "Free" },
+                    { name: "Facebook Blueprint", url: "#", type: "Free" },
+                    { name: "Udemy Digital Marketing", url: "#", type: "Paid" }
+                ]
+            }
+        };
+
+        // ==================== JOBS DATA ====================
+        const jobsData = [
+            {
+                title: "Junior Web Developer",
+                company: "TechStart Solutions",
+                type: "Full-time",
+                salary: "₹25,000 - ₹35,000/month",
+                location: "Remote",
+                category: "tech",
+                description: "Looking for a motivated junior developer to join our team. HTML, CSS, JavaScript required."
+            },
+            {
+                title: "Graphic Designer",
+                company: "Creative Studio",
+                type: "Freelance",
+                salary: "₹500 - ₹2000/project",
+                location: "Remote",
+                category: "design",
+                description: "Need designer for social media graphics, logos, and brand materials. Canva/Figma experience preferred."
+            },
+            {
+                title: "Content Writer",
+                company: "Digital Marketing Agency",
+                type: "Part-time",
+                salary: "₹15,000 - ₹25,000/month",
+                location: "Remote",
+                category: "content",
+                description: "Write blog posts, website content, and social media copy. SEO knowledge is a plus."
+            },
+            {
+                title: "Social Media Manager",
+                company: "E-commerce Startup",
+                type: "Full-time",
+                salary: "₹20,000 - ₹35,000/month",
+                location: "Hybrid",
+                category: "marketing",
+                description: "Manage Instagram, Facebook, and LinkedIn accounts. Create content and engage with audience."
+            },
+            {
+                title: "Freelance Logo Designer",
+                company: "Various Clients",
+                type: "Freelance",
+                salary: "₹1000 - ₹5000/logo",
+                location: "Remote",
+                category: "freelance",
+                description: "Design unique logos for small businesses and startups. Portfolio required."
+            },
+            {
+                title: "WordPress Developer",
+                company: "Web Agency",
+                type: "Contract",
+                salary: "₹30,000 - ₹45,000/month",
+                location: "Remote",
+                category: "tech",
+                description: "Customize WordPress themes and plugins. PHP and CSS knowledge required."
+            },
+            {
+                title: "Video Editor",
+                company: "YouTube Channel",
+                type: "Freelance",
+                salary: "₹500 - ₹1500/video",
+                location: "Remote",
+                category: "design",
+                description: "Edit YouTube videos, add effects, and optimize for engagement. Adobe Premiere/Final Cut Pro."
+            },
+            {
+                title: "SEO Specialist",
+                company: "Marketing Firm",
+                type: "Full-time",
+                salary: "₹25,000 - ₹40,000/month",
+                location: "Remote",
+                category: "marketing",
+                description: "Optimize websites for search engines. Experience with Google Analytics and SEO tools."
+            }
+        ];
+
+        // ==================== MENTORS DATA ====================
+        const mentorsData = [
+            {
+                name: "Rajesh Kumar",
+                skill: "Web Development",
+                experience: "5 years",
+                availability: "Available",
+                avatar: "👨‍💻",
+                bio: "Self-taught developer, now leading a team at a tech startup"
+            },
+            {
+                name: "Priya Sharma",
+                skill: "Graphic Design",
+                experience: "4 years",
+                availability: "Available",
+                avatar: "👩‍🎨",
+                bio: "Freelance designer working with international clients"
+            },
+            {
+                name: "Amit Patel",
+                skill: "Digital Marketing",
+                experience: "6 years",
+                availability: "Busy",
+                avatar: "👨‍💼",
+                bio: "Grew startup from 0 to 100K followers on social media"
+            },
+            {
+                name: "Sneha Reddy",
+                skill: "Content Writing",
+                experience: "3 years",
+                availability: "Available",
+                avatar: "👩‍💻",
+                bio: "Published author and professional content creator"
+            },
+            {
+                name: "Vikram Singh",
+                skill: "Full Stack Development",
+                experience: "7 years",
+                availability: "Available",
+                avatar: "👨‍🔬",
+                bio: "Bootcamp dropout, now senior engineer at major tech company"
+            },
+            {
+                name: "Ananya Gupta",
+                skill: "UI/UX Design",
+                experience: "4 years",
+                availability: "Available",
+                avatar: "👩‍🎨",
+                bio: "Self-learned designer, worked on 100+ projects"
+            }
+        ];
+
+        // ==================== MOTIVATIONAL QUOTES ====================
+        const motivationalQuotes = [
+            "Success is not final, failure is not fatal: it is the courage to continue that counts. - Winston Churchill",
+            "The only way to do great work is to love what you do. - Steve Jobs",
+            "Don't watch the clock; do what it does. Keep going. - Sam Levenson",
+            "Believe you can and you're halfway there. - Theodore Roosevelt",
+            "Your education is not defined by a degree, but by your determination to learn.",
+            "Every expert was once a beginner. Every master was once a disaster.",
+            "The best time to plant a tree was 20 years ago. The second best time is now.",
+            "Skills can be learned, but passion comes from within. Follow your passion.",
+            "You don't need permission to start learning and building your future.",
+            "Dropouts who became billionaires: Bill Gates, Mark Zuckerberg, Steve Jobs. You're in good company!"
+        ];
+
+        // ==================== INITIALIZATION ====================
+        window.onload = function() {
+            initializeApp();
+        };
+
+        function initializeApp() {
+            generateQuote();
+            loadGoals();
+            renderQuiz();
+            renderJobs();
+            renderMentors();
+            updateGoalsProgress();
+            
+            // Load saved theme
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.body.setAttribute('data-theme', savedTheme);
+            currentTheme = savedTheme;
+            updateThemeButton();
+
+            // Daily motivational popup (once per day)
+            checkDailyMotivation();
+        }
+
+        // ==================== NAVIGATION ====================
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => section.classList.remove('active'));
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                currentSection = sectionId;
+                
+                // Scroll to top
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // ==================== THEME TOGGLE ====================
+        function toggleTheme() {
+            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.body.setAttribute('data-theme', currentTheme);
+            localStorage.setItem('theme', currentTheme);
+            updateThemeButton();
+        }
+
+        function updateThemeButton() {
+            const button = document.querySelector('.theme-toggle');
+            button.textContent = currentTheme === 'light' ? '🌙 Dark Mode' : '☀️ Light Mode';
+        }
+
+        // ==================== MOTIVATIONAL QUOTES ====================
+        function generateQuote() {
+            const randomQuote = motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)];
+            document.getElementById('dailyQuote').textContent = randomQuote;
+        }
+
+        function checkDailyMotivation() {
+            const lastShown = localStorage.getItem('lastMotivation');
+            const today = new Date().toDateString();
+            
+            if (lastShown !== today) {
+                setTimeout(() => {
+                    showNotification("💡 " + motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)], 8000);
+                    localStorage.setItem('lastMotivation', today);
+                }, 3000);
+            }
+        }
+
+        // ==================== CAROUSEL ====================
+        function nextCarouselItem() {
+            const items = document.querySelectorAll('.carousel-item');
+            items[carouselIndex].classList.remove('active');
+            carouselIndex = (carouselIndex + 1) % items.length;
+            items[carouselIndex].classList.add('active');
+        }
+
+        function previousCarouselItem() {
+            const items = document.querySelectorAll('.carousel-item');
+            items[carouselIndex].classList.remove('active');
+            carouselIndex = (carouselIndex - 1 + items.length) % items.length;
+            items[carouselIndex].classList.add('active');
+        }
+
+        // Auto-advance carousel every 10 seconds
+        setInterval(nextCarouselItem, 10000);
+
+        // ==================== QUIZ FUNCTIONS ====================
+        function renderQuiz() {
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+            
+            quizQuestions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.innerHTML = `
+                    <h3>Question ${index + 1}: ${q.question}</h3>
+                    <div class="options">
+                        ${q.options.map((opt, optIndex) => `
+                            <label class="option" onclick="selectOption(${q.id}, ${optIndex})">
+                                <input type="radio" name="q${q.id}" value="${optIndex}">
+                                ${opt.text}
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+                container.appendChild(questionDiv);
+            });
+        }
+
+        function selectOption(questionId, optionIndex) {
+            const question = quizQuestions.find(q => q.id === questionId);
+            quizAnswers[questionId] = question.options[optionIndex];
+            
+            // Update option styling
+            const options = document.querySelectorAll(`input[name="q${questionId}"]`).forEach((input, idx) => {
+                input.parentElement.classList.toggle('selected', idx === optionIndex);
+            });
+            
+            // Update progress
+            updateQuizProgress();
+        }
+
+        function updateQuizProgress() {
+            const answered = Object.keys(quizAnswers).length;
+            const total = quizQuestions.length;
+            const percentage = Math.round((answered / total) * 100);
+            
+            const progressBar = document.getElementById('quizProgress');
+            progressBar.style.width = percentage + '%';
+            progressBar.textContent = percentage + '%';
+            
+            // Show submit button when all answered
+            if (answered === total) {
+                document.getElementById('submitQuiz').style.display = 'block';
+            }
+        }
+
+        function submitQuiz() {
+            showLoading();
+            
+            // Simulate AI processing
+            setTimeout(() => {
+                const results = calculateResults();
+                displayResults(results);
+                hideLoading();
+                showModal('resultsModal');
+            }, 2000);
+        }
+
+        function calculateResults() {
+            // Calculate points for each career path
+            const scores = { tech: 0, design: 0, content: 0, marketing: 0 };
+            
+            Object.values(quizAnswers).forEach(answer => {
+                Object.entries(answer.points).forEach(([career, points]) => {
+                    scores[career] += points;
+                });
+            });
+            
+            // Get top 3 careers
+            const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+            const topCareers = sorted.slice(0, 3).map(([career, score]) => ({
+                career,
+                score,
+                percentage: Math.round((score / sorted[0][1]) * 100)
+            }));
+            
+            // Save to localStorage
+            localStorage.setItem('careerResults', JSON.stringify(topCareers));
+            
+            return topCareers;
+        }
+
+        function displayResults(results) {
+            const container = document.getElementById('resultsContent');
+            container.innerHTML = `
+                <div style="margin: 2rem 0;">
+                    <h3>Your Top Career Matches:</h3>
+                    ${results.map((result, index) => `
+                        <div style="margin: 1.5rem 0;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem;">
+                                <strong>${index + 1}. ${careerPaths[result.career].title} ${careerPaths[result.career].icon}</strong>
+                                <span>${result.percentage}% Match</span>
+                            </div>
+                            <div class="progress-container">
+                                <div class="progress-bar" style="width: ${result.percentage}%"></div>
+                            </div>
+                            <p style="color: var(--text-secondary); margin-top: 0.5rem;">
+                                ${careerPaths[result.career].description}
+                            </p>
+                        </div>
+                    `).join('')}
+                </div>
+                <p style="color: var(--text-secondary); margin-top: 1rem;">
+                    Based on your answers, these careers align best with your interests and strengths!
+                </p>
+            `;
+            
+            // Populate career paths section
+            populateCareerPaths(results);
+        }
+
+        function populateCareerPaths(results) {
+            const container = document.getElementById('careerPaths');
+            container.innerHTML = results.map(result => {
+                const career = careerPaths[result.career];
+                return `
+                    <div class="card mb-3">
+                        <h2>${career.icon} ${career.title}</h2>
+                        <p style="color: var(--text-secondary); margin-bottom: 1rem;">${career.description}</p>
+                        <p><strong>Expected Salary:</strong> ${career.salary}</p>
+                        
+                        <h3 class="mt-3">📅 Learning Roadmap</h3>
+                        <div class="roadmap mt-2">
+                            ${career.roadmap.map(step => `
+                                <div class="roadmap-item">
+                                    <h4>${step.title}</h4>
+                                    <p style="color: var(--text-secondary);">${step.description}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                        
+                        <h3 class="mt-3">📚 Learning Resources</h3>
+                        <div class="card-grid mt-2">
+                            ${career.resources.map(resource => `
+                                <div class="card" style="padding: 1rem;">
+                                    <strong>${resource.name}</strong>
+                                    <span class="job-tag" style="display: inline-block; margin-top: 0.5rem;">
+                                        ${resource.type}
+                                    </span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==================== AI CHATBOT ====================
+        function sendChatMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message
+            addChatMessage(message, 'user');
+            input.value = '';
+            
+            // Simulate AI response
+            setTimeout(() => {
+                const response = generateAIResponse(message);
+                addChatMessage(response, 'bot');
+            }, 1000);
+        }
+
+        function addChatMessage(text, sender) {
+            const container = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.textContent = text;
+            container.appendChild(messageDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function generateAIResponse(question) {
+            // Simple AI simulation based on keywords
+            const q = question.toLowerCase();
+            
+            if (q.includes('web') || q.includes('development') || q.includes('code')) {
+                return "For web development, I recommend starting with HTML and CSS. FreeCodeCamp has excellent free courses. Once comfortable, move to JavaScript. Build small projects like a portfolio website or calculator. Practice daily on sites like Codewars. Most importantly, don't just follow tutorials - build your own projects!";
+            } else if (q.includes('freelance') || q.includes('gig')) {
+                return "For freelancing, start with platforms like Fiverr or Upwork. Create a strong profile with clear service descriptions. Start with competitive pricing to get reviews. Deliver excellent work consistently. Also try local clients through LinkedIn or networking. Build a portfolio website to showcase your work professionally.";
+            } else if (q.includes('portfolio')) {
+                return "Your portfolio should showcase 3-5 of your best projects. Include project descriptions, your role, technologies used, and results achieved. Add a professional photo, clear contact info, and a compelling about section. Host it on GitHub Pages or Netlify for free. Update it regularly with new projects!";
+            } else if (q.includes('learn') || q.includes('start')) {
+                return "Based on your assessment results, focus on one skill at a time. Dedicate 1-2 hours daily for learning. Follow the 70-20-10 rule: 70% hands-on practice, 20% learning from others, 10% theory. Set weekly goals and track progress. Join online communities for support and motivation!";
+            } else if (q.includes('job') || q.includes('hire')) {
+                return "Start applying for entry-level positions or internships. Don't wait until you're 'ready' - you learn most on the job. Tailor your resume for each application. Network on LinkedIn, join relevant communities. Consider freelancing to build experience. Many companies value skills and portfolio over degrees!";
+            } else {
+                return "That's a great question! Based on your interests, I suggest breaking down your goal into smaller steps. Focus on building practical skills through projects. Join online communities to learn from others. Remember, consistency beats intensity - daily practice, even for 30 minutes, leads to mastery. What specific area would you like to explore first?";
+            }
+        }
+
+        // Allow Enter key to send messages
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatInput = document.getElementById('chatInput');
+            if (chatInput) {
+                chatInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        sendChatMessage();
+                    }
+                });
+            }
+        });
+
+        // ==================== JOBS SECTION ====================
+        function renderJobs() {
+            const container = document.getElementById('jobsContainer');
+            const filtered = currentFilter === 'all' 
+                ? jobsData 
+                : jobsData.filter(job => job.category === currentFilter);
+            
+            container.innerHTML = filtered.map(job => `
+                <div class="job-card" data-category="${job.category}">
+                    <div class="job-header">
+                        <div>
+                            <div class="job-title">${job.title}</div>
+                            <div class="job-details">${job.company} • ${job.location}</div>
+                        </div>
+                        <span class="job-tag">${job.type}</span>
+                    </div>
+                    <p style="color: var(--text-secondary); margin-bottom: 1rem;">${job.description}</p>
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <strong style="color: var(--primary-color);">${job.salary}</strong>
+                        <button class="btn btn-primary" onclick="showNotification('Application feature coming soon! 🚀')">
+                            Apply Now
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterJobs(category) {
+            currentFilter = category;
+            renderJobs();
+            
+            // Update filter button states
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+        }
+
+        // ==================== MENTORS SECTION ====================
+        function renderMentors() {
+            const container = document.getElementById('mentorsContainer');
+            container.innerHTML = mentorsData.map(mentor => `
+                <div class="mentor-card">
+                    <div class="mentor-avatar">${mentor.avatar}</div>
+                    <div class="mentor-name">${mentor.name}</div>
+                    <div class="mentor-skill">${mentor.skill}</div>
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">
+                        ${mentor.bio}
+                    </p>
+                    <div class="availability" style="background: ${mentor.availability === 'Available' ? 'var(--success-color)' : 'var(--warning-color)'}">
+                        ${mentor.availability}
+                    </div>
+                    <button class="btn btn-primary btn-full mt-2" 
+                            onclick="openMentorChat('${mentor.name}', '${mentor.skill}')"
+                            ${mentor.availability !== 'Available' ? 'disabled' : ''}>
+                        ${mentor.availability === 'Available' ? 'Connect' : 'Busy'}
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function openMentorChat(name, skill) {
+            document.getElementById('mentorChatTitle').textContent = `Chat with ${name} - ${skill}`;
+            document.getElementById('mentorChatMessages').innerHTML = `
+                <div class="message bot">
+                    Hi! I'm ${name}. I'd love to help you with ${skill}. What questions do you have?
+                </div>
+            `;
+            showModal('mentorChatModal');
+        }
+
+        function sendMentorMessage() {
+            const input = document.getElementById('mentorChatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            const container = document.getElementById('mentorChatMessages');
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message user';
+            userMsg.textContent = message;
+            container.appendChild(userMsg);
+            
+            input.value = '';
+            
+            // Simulate mentor response
+            setTimeout(() => {
+                const botMsg = document.createElement('div');
+                botMsg.className = 'message bot';
+                botMsg.textContent = "That's a great question! Let me share my experience with that...";
+                container.appendChild(botMsg);
+                container.scrollTop = container.scrollHeight;
+            }, 1000);
+            
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // ==================== GOALS MANAGEMENT ====================
+        function addGoal() {
+            const title = document.getElementById('goalTitle').value.trim();
+            const date = document.getElementById('goalDate').value;
+            const category = document.getElementById('goalCategory').value;
+            
+            if (!title || !date) {
+                showNotification('Please fill in all fields!', 3000);
+                return;
+            }
+            
+            const goal = {
+                id: Date.now(),
+                title,
+                date,
+                category,
+                completed: false,
+                createdAt: new Date().toISOString()
+            };
+            
+            userGoals.push(goal);
+            saveGoals();
+            renderGoals();
+            updateGoalsProgress();
+            
+            // Clear form
+            document.getElementById('goalTitle').value = '';
+            document.getElementById('goalDate').value = '';
+            
+            showNotification('Goal added successfully! 🎯');
+        }
+
+        function renderGoals() {
+            const container = document.getElementById('goalsContainer');
+            
+            if (userGoals.length === 0) {
+                container.innerHTML = '<p style="color: var(--text-secondary);">No goals yet. Add your first goal above!</p>';
+                return;
+            }
+            
+            container.innerHTML = userGoals.map(goal => `
+                <div class="goal-item">
+                    <div class="goal-header">
+                        <div>
+                            <div class="goal-title" style="text-decoration: ${goal.completed ? 'line-through' : 'none'}">
+                                ${goal.completed ? '✅' : '⏳'} ${goal.title}
+                            </div>
+                            <div style="color: var(--text-secondary); font-size: 0.9rem;">
+                                Due: ${new Date(goal.date).toLocaleDateString()} • ${goal.category}
+                            </div>
+                        </div>
+                        <div class="goal-actions">
+                            <button class="icon-btn" onclick="toggleGoal(${goal.id})" title="Toggle Complete">
+                                ${goal.completed ? '↩️' : '✓'}
+                            </button>
+                            <button class="icon-btn" onclick="deleteGoal(${goal.id})" title="Delete">
+                                🗑️
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleGoal(id) {
+            const goal = userGoals.find(g => g.id === id);
+            if (goal) {
+                goal.completed = !goal.completed;
+                saveGoals();
+                renderGoals();
+                updateGoalsProgress();
+                
+                if (goal.completed) {
+                    showNotification('🎉 Goal completed! Keep up the great work!', 4000);
+                }
+            }
+        }
+
+        function deleteGoal(id) {
+            if (confirm('Are you sure you want to delete this goal?')) {
+                userGoals = userGoals.filter(g => g.id !== id);
+                saveGoals();
+                renderGoals();
+                updateGoalsProgress();
+                showNotification('Goal deleted');
+            }
+        }
+
+        function saveGoals() {
+            localStorage.setItem('userGoals', JSON.stringify(userGoals));
+        }
+
+        function loadGoals() {
+            const saved = localStorage.getItem('userGoals');
+            if (saved) {
+                userGoals = JSON.parse(saved);
+                renderGoals();
+            }
+        }
+
+        function updateGoalsProgress() {
+            if (userGoals.length === 0) {
+                document.getElementById('overallProgress').style.width = '0%';
+                document.getElementById('overallProgress').textContent = '0%';
+                document.getElementById('progressText').textContent = 'No goals set yet';
+                return;
+            }
+            
+            const completed = userGoals.filter(g => g.completed).length;
+            const percentage = Math.round((completed / userGoals.length) * 100);
+            
+            document.getElementById('overallProgress').style.width = percentage + '%';
+            document.getElementById('overallProgress').textContent = percentage + '%';
+            document.getElementById('progressText').textContent = 
+                `${completed} of ${userGoals.length} goals completed`;
+        }
+
+        // ==================== MODAL FUNCTIONS ====================
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.classList.remove('active');
+            }
+        }
+
+        // ==================== LOADING FUNCTIONS ====================
+        function showLoading() {
+            document.getElementById('loadingOverlay').classList.add('active');
+        }
+
+        function hideLoading() {
+            document.getElementById('loadingOverlay').classList.remove('active');
+        }
+
+        // ==================== NOTIFICATION FUNCTIONS ====================
+        function showNotification(message, duration = 3000) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('active');
+            
+            setTimeout(() => {
+                notification.classList.remove('active');
+            }, duration);
+        }
+
+        // ==================== UTILITY FUNCTIONS ====================
+        // Simulate PDF generation
+        function generateRoadmapPDF() {
+            showLoading();
+            setTimeout(() => {
+                hideLoading();
+                showNotification('PDF generation feature coming soon! 📄', 3000);
+            }, 2000);
+        }
+
+        // Premium content unlock (Easter egg)
+        function unlockPremium() {
+            const password = prompt('Enter premium password:');
+            if (password === 'pathfinder2024') {
+                showNotification('🎉 Premium content unlocked! Access granted.', 5000);
+                // Here you could show hidden premium content
+            } else if (password) {
+                showNotification('❌ Incorrect password', 2000);
+            }
+        }
+
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl/Cmd + K to focus search
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                document.getElementById('chatInput')?.focus();
+            }
+            
+            // Escape to close modals
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal.active').forEach(modal => {
+                    modal.classList.remove('active');
+                });
+            }
+        });
+
+        // Console Easter egg
+        console.log('%c🚀 PathFinder - Your Career Journey', 'font-size: 20px; color: #6366f1; font-weight: bold;');
+        console.log('%cBuilt with ❤️ for dropouts who dare to dream', 'font-size: 14px; color: #8b5cf6;');
+        console.log('%cTip: Type unlockPremium() to access hidden features!', 'font-size: 12px; color: #10b981;');
+    </script>
+</body>
+</html>
